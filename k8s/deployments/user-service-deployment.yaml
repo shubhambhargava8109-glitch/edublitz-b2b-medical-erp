@@ -76,6 +76,7 @@ spec:
               port: 8081
             initialDelaySeconds: 30
             periodSeconds: 10
+            timeoutSeconds: 5
             failureThreshold: 3
           livenessProbe:
             httpGet:
@@ -83,6 +84,7 @@ spec:
               port: 8081
             initialDelaySeconds: 60
             periodSeconds: 30
+            timeoutSeconds: 5
             failureThreshold: 3
           lifecycle:
             preStop:
