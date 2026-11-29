@@ -32,7 +32,7 @@ spec:
       terminationGracePeriodSeconds: 60
       containers:
         - name: user-service
-          image: YOUR_ECR_REGISTRY/user-service:latest
+          image: 680406775361.dkr.ecr.us-east-1.amazonaws.com/user-service:v1
           imagePullPolicy: Always
           ports:
             - containerPort: 8081
@@ -41,12 +41,12 @@ spec:
             - name: MONGODB_URI
               valueFrom:
                 secretKeyRef:
-                  name: app-secrets
-                  key: MONGODB_URI_USER
+                  name: user-svc-secrets
+                  key: MONGO_URI
             - name: JWT_SECRET
               valueFrom:
                 secretKeyRef:
-                  name: app-secrets
+                  name: user-svc-secrets
                   key: JWT_SECRET
             - name: JWT_EXPIRATION
               valueFrom:

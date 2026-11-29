@@ -30,7 +30,7 @@ spec:
       terminationGracePeriodSeconds: 60
       containers:
         - name: product-service
-          image: YOUR_ECR_REGISTRY/product-service:latest
+          image: 680406775361.dkr.ecr.us-east-1.amazonaws.com/product-service:v1
           imagePullPolicy: Always
           ports:
             - containerPort: 8082
@@ -38,12 +38,12 @@ spec:
             - name: MONGODB_URI
               valueFrom:
                 secretKeyRef:
-                  name: app-secrets
-                  key: MONGODB_URI_PRODUCT
+                  name: product-svc-secrets
+                  key: MONGO_URI
             - name: JWT_SECRET
               valueFrom:
                 secretKeyRef:
-                  name: app-secrets
+                  name: product-svc-secrets
                   key: JWT_SECRET
             - name: CORS_ALLOWED_ORIGINS
               valueFrom:
